@@ -1,6 +1,7 @@
 package com.rodion.broker;
 
 import java.nio.ByteBuffer;
+import java.nio.channels.SocketChannel;
 
 /**
  * Foundation of Rodion. Defines how client and broker communicate over the network.
@@ -57,22 +58,91 @@ public class Protocol {
 
     /**
      * Encode a request to create a new topic with specified partitions and replication
+     *
      * @param topicName
      * @param numPartitions
      * @param reicationFactor
      * @return null
      */
-
     public static ByteBuffer encodeCreateTopicRequest(String topicName, int numPartitions, short reicationFactor) {
 
 
     }
 
+    /**
+     * decode the response from a produce Request
+     *
+     * @param buffer
+     * @return ProduceResult -. offset where the msg is was written and error info
+     *
+     * <pre>
+     *     check if res type matches PRODUCE_RESPONSE
+     *     extract offset and status information
+     *     handle error response
+     * </pre>
+     */
+    public static ProduceResult decodeProduceResponse(ByteBuffer buffer) {
+
+    }
+
+    /**
+     * Decode a response from a fetch request
+     *
+     * @param buffer
+     * @return FetchResult - Array os message in byte Array and Error Info(if any)
+     * <pre>
+     *     verifies correct response type
+     *     extract msg count
+     *     process each msg with its offset and size
+     * </pre>
+     */
+    public static FetchResult decodeFetchResponse(ByteBuffer buffer) {
+
+    }
 
 
+    /**
+     * Decode a reponse containing cluster metadata
+     * @param buffer
+     * @return MetadataResult - List of broker,List of topic metadata with partition info, Erro Info
+     *          <pre>
+     *              Processes broker info(id, host,port)
+     *              processes topic metadata(partitions, leader, replica)
+     *          </pre>
+     */
+    public static MetadataResult decodeMetadataResponse(ByteBuffer buffer) {
+
+    }
 
 
+    // replication and internal communication
 
+    /**
+     * support broker to broker communication for replciation and topic updates
+     * s
+     */
+    public static ByteBuffer encodeReplicationRequest(String topic, int partitionId, long offset, byte[] msg) {
+
+    }
+
+
+    public static ByteBuffer encodeTopicNotification(String topic) {
+
+    }
+
+
+    ///  erroe handling
+    public static void sendErrorResponse(SocketChannel channel, String errMsg) {
+
+    }
 
 
 }
+// why kafka use the binary protocol instead of json/xml/rest
+/**
+ * 1. very compact and less CPU ovehead for encoding and decoding
+ * 2. precise type conteol - binary protocol maintain exact data types without ambiguities that can occur in text formats
+ * 3. since kafka is jvm based system so workig with raw bytes recudes object creation and garbage collection
+ *
+ *
+ */
